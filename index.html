@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CFG Melody</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+        <div id="mod-ovl">
+        <div class="mod-box">
+            <h3>Connection Issue</h3>
+            <p>This application needs an internet connection to load the piano notes. Please check your connection or <strong>reload the page</strong> to continue.</p>
+            <button class="btn btp" id="mod-ok" style="width:100%">OK</button>
+        </div>
+        </div>
+
+        <div id="intro">
+        <div class="ii">
+            <header>
+            <h1>CFG Melody</h1>
+            <span class="sub">Context-Free Grammar &rarr; Music</span>
+            <button class="btn btp btn-enter">Open Composer</button>
+            </header>
+            
+            <div class="card">
+            <h2>How it works</h2>
+            <ol>
+                <li><div><strong>Write production rules</strong> in standard CFG notation e.g. <code>S->AB|c</code>. <code>S</code> is always the start symbol. Capital letters are non-terminals, lowercase are terminals. Use <code>e</code> or the epsilon symbol for epsilon.</div></li>
+                <li><div><strong>Grammar is simplified</strong> automatically &mdash; useless symbols, unit productions, and epsilon productions are removed.</div></li>
+                <li><div><strong>Converted to Chomsky Normal Form</strong> &mdash; every rule becomes <code>A->BC</code> or <code>A->a</code>. Fresh non-terminals are assigned unused capital letters (e.g. <code>H</code>, <code>I</code>&hellip;).</div></li>
+                <li><div><strong>Map each terminal to a piano note</strong> using the dropdowns that appear after parsing.</div></li>
+                <li><div><strong>Set the duration</strong> (10&ndash;300 s) and hit Play. Strings are generated continuously until time runs out!</div></li>
+            </ol>
+            <div class="eg-box">
+                <p>Example grammars</p>
+                <div>
+                S-&gt;AB|c &nbsp;&nbsp; A-&gt;aB|a &nbsp;&nbsp; B-&gt;bS|b<br>
+                S-&gt;AB|BA|a|b &nbsp;&nbsp; A-&gt;aS|a &nbsp;&nbsp; B-&gt;Sb|b
+                </div>
+            </div>
+            <button class="btn btp btn-enter" style="width:100%; margin-top:2rem; padding:1.1rem">Open Composer</button>
+            </div>
+        </div>
+        </div>
+
+        <div id="app">
+        <header>
+            <h1>CFG Melody</h1>
+            <span class="sub">Context-Free Grammar &rarr; Music</span>
+            <button class="btn bts" id="bhow">How it works</button>
+        </header>
+        <div class="lay">
+
+            <div class="pan">
+            <div class="phd"><div class="dot"></div><span>Grammar Rules</span></div>
+            <div class="pb">
+                <div class="fi">
+                <label>Production rules (one per line or semicolon-separated)
+                    <span class="lsub">Arrow: type <strong style="color:var(--amb)">-&gt;</strong> (minus then greater-than) &nbsp;|&nbsp; Epsilon: use <strong style="color:var(--amb)">e</strong></span>
+                </label>
+                <div class="itip">Pro Tip: More unique terminals (a, b, c, d...) create more notes and much richer tunes!</div>
+                <textarea id="gin" spellcheck="false" placeholder="S->AB|c&#10;A->aB|a&#10;B->bS|b"></textarea>
+                </div>
+                <div id="gerr" class="em"></div>
+                <div class="btr">
+                <button class="btn btp" id="bparse">Parse Grammar</button>
+                <button class="btn bts" id="beg">Load Example</button>
+                </div>
+
+                <div class="constant-gap">
+                    <label>Playback Controls</label>
+                    <div class="btr" style="margin-top:0.5rem">
+                        <button class="btn btp" id="bplay" disabled>&#9654; Play</button>
+                        <button class="btn btd" id="bstop" disabled>&#9632; Stop</button>
+                    </div>
+                    <div class="tip">
+                        <strong>Tip:</strong> Not vibing with the tune? Change some note assignments in the dropdowns, hit Stop, then Play again. Every generation is random!
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <div class="pan">
+            <div class="phd"><div class="dot"></div><span>Playback Settings</span></div>
+            <div class="pb">
+                <div class="fi"><label>TUNE DURATION (seconds, 10-300)</label><input type="number" id="dur" value="15" min="10" max="300"></div>
+                <div class="fi"><label>Note duration (ms per note, 50-5000)</label><input type="number" id="ndur" value="250" min="50" max="5000" step="50"></div>
+                <div class="fi"><label>Max string length (min 1)</label><input type="number" id="mlen" value="20" min="1" max="200"></div>
+                <div id="nmcont" style="display:none">
+                <label>Terminal &rarr; Piano Note</label>
+                <div class="nmg" id="nmgrid"></div>
+                </div>
+                <p id="nminfo" class="im">Parse grammar first &mdash; terminals will appear here for note mapping.</p>
+                <div class="itip vol-note">
+                    Note: Please increase your volume and use headphones for the best experience!
+                </div>
+            </div>
+            </div>
+
+            <div class="pan" id="cpan" style="display:none">
+            <div class="phd"><div class="dot"></div><span>Chomsky Normal Form</span></div>
+            <div class="pb"><div class="cnfr" id="cout"></div></div>
+            </div>
+
+            <div class="pan" id="span" style="display:none">
+            <div class="phd"><div class="dot"></div><span>Generated String (dot seperates strings)</span></div>
+            <div class="pb"><div class="gs" id="gstr"></div></div>
+            </div>
+
+            <div id="stbar"><div class="sd" id="sd"></div><span id="stxt">Ready. Parse a grammar to begin.</span></div>
+
+            <div id="progb">
+            <div class="pt"><div class="pf" id="pf"></div></div>
+            <div class="pl2"><span id="pe">0s</span><span id="pd">0s</span></div>
+            </div>
+
+            <div id="viz"></div>
+        </div>
+        </div>
+
+        <script src="script.js"></script>
+    </body>
+</html>
