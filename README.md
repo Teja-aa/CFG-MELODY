@@ -1,6 +1,6 @@
 # CFG Melody
 
-**A context-free grammar based music generator — runs entirely in the browser, no installation needed.**
+**[CFG Melody](https://cfg-melody.vercel.app/) is a context-free grammar based music generator — runs entirely in the browser.**
 
 Write production rules, assign piano notes to terminal symbols, and listen as your grammar generates melodies in real time.
 
@@ -24,13 +24,12 @@ CFG Melody turns formal language theory into music through a 5-step pipeline:
 
 ## Features
 
-- **Full CFG simplification pipeline** — ε-removal → unit production removal → useless symbol removal → CNF conversion
+- **Full CFG simplification pipeline** — useless symbol removal → unit production removal →  ε-removal → CNF conversion
 - **Weighted random derivation** — productions that lead to terminals sooner are preferred, preventing infinite loops while still producing variety
 - **Empty string protection** — if derivation produces an empty result, it retries up to 15 times before stopping
 - **Salamander Grand Piano samples** — high-quality real piano audio loaded via Tone.js from the public Salamander CDN, with pitch-shifting to fill all 88 keys
 - **Real-time note highlighting** — the currently playing character lights up in the generated string display
-- **Animated visualizer** — waveform bars animate during playback
-- **Connectivity check** — if piano samples don't load within 8 seconds, a dialog alerts the user to check their internet connection
+- **Connectivity check** — if piano samples don't load within 15 seconds, a dialog alerts the user to check their internet connection
 - **"How it works" button** — accessible from the main composer at any time
 
 ---
@@ -39,7 +38,7 @@ CFG Melody turns formal language theory into music through a 5-step pipeline:
 
 ### Running the App
 
-This is a single HTML file with no build step required. Just open `CFG_melody_v2.html` in any modern browser, or deploy it as a static site (e.g. Vercel, Netlify, GitHub Pages).
+Visit the link https://cfg-melody.vercel.app OR dowload the project and open index.html in live server or directly in the Browser
 
 > **Requires an internet connection** to load piano samples from the Salamander CDN.
 
@@ -107,26 +106,14 @@ Default note mapping for this example: `a=C4  b=E4  c=G4  d=A4  e=C5  f=E5  g=G5
 
 | Component | Technology |
 |---|---|
-| Language | Vanilla HTML + CSS + JavaScript (ES5-compatible) |
+| Language | Vanilla HTML + CSS + JavaScript  |
 | Audio engine | [Tone.js 14.8.49](https://tonejs.github.io/) |
-| Piano samples | [Salamander Grand Piano](https://tonejs.github.io/audio/salamander/) via Tone.Sampler |
+| Piano samples | Salamander Grand Piano via Tone.Sampler |
 | Fonts | Playfair Display + JetBrains Mono (Google Fonts) |
-| Deployment | Any static host (Vercel recommended) |
+| Deployment | [Vercel](https://cfg-melody.vercel.app/) |
 
-No frameworks. No build tools. No npm. One file.
+No frameworks. No build tools. No npm.
 
----
-
-## Deployment (Vercel)
-
-```bash
-# Just drop the HTML file into a folder and deploy
-vercel deploy
-```
-
-Or drag and drop the file into the Vercel dashboard for instant deployment.
-
----
 
 ## Formal Background
 
